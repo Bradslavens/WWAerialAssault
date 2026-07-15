@@ -1,0 +1,27 @@
+# Roblox / Rojo build outputs
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxm
+*.rbxmx
+
+# Wally package manager
+/Packages
+/ServerPackages
+/DevPackages
+wally.lock
+
+# rokit / tool caches
+.rokit
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Logs / temp
+*.log
+/tmp/
