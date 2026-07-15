@@ -40,22 +40,29 @@ manually playtest with keyboard + Xbox controller. Claude Code runs natively on 
 ## 2. Windows setup checklist (do this first, once)
 
 1. **Install Claude Code on Windows** (if not already): follow the installer for Windows
-   Terminal / PowerShell, or use the VS Code extension. Open a terminal in a new project folder,
-   e.g. `C:\Users\<you>\WWArialAssault`.
-2. **Install Roblox Studio** from https://create.roblox.com/ (sign in with your Roblox account).
-3. **Install rokit** (the toolchain manager, successor to aftman/foreman):
+   Terminal / PowerShell, or use the VS Code extension.
+2. **Clone the synced repo** (this is the sync point between Linux and Windows):
+   ```
+   git clone git@github.com:Bradslavens/WWAerialAssault.git
+   cd WWAerialAssault
+   ```
+   (Public repo. Use the HTTPS URL `https://github.com/Bradslavens/WWAerialAssault.git` if you
+   haven't set up an SSH key on the Windows box.) Work happens inside this clone; `git pull`
+   before you start and `git push` when you finish so both machines stay in sync.
+3. **Install Roblox Studio** from https://create.roblox.com/ (sign in with your Roblox account).
+4. **Install rokit** (the toolchain manager, successor to aftman/foreman):
    https://github.com/rojo-rbx/rokit — grab the Windows release, then `rokit self-install`.
    `rokit` pins and installs all the CLI tools below per-project from `rokit.toml`.
-4. **Tools rokit will manage** (added to `rokit.toml` during scaffold — step 3 of build order):
+5. **Tools rokit will manage** (added to `rokit.toml` during scaffold — step 3 of build order):
    - `rojo` — filesystem ⇄ Studio sync; builds `.rbxl` / `.rbxlx`.
    - `lune` — standalone headless Luau runtime → **Tier-1 logic tests** (the TDD loop).
    - `run-in-roblox` — runs a TestEZ suite inside real Studio headlessly → **Tier-2**.
    - `wally` — Luau package manager (pulls in TestEZ).
    - `selene` + `stylua` — lint + format.
-5. **Rojo Studio plugin:** install the Rojo plugin inside Studio (Plugins tab or `rojo plugin install`)
+6. **Rojo Studio plugin:** install the Rojo plugin inside Studio (Plugins tab or `rojo plugin install`)
    so `rojo serve` can live-sync files into an open Studio session.
-6. **(Recommended) VS Code extensions:** Rojo, Luau Language Server (`luau-lsp`), Selene, StyLua.
-7. **Xbox controller** (or any XInput gamepad) available for the controller playtest pass.
+7. **(Recommended) VS Code extensions:** Rojo, Luau Language Server (`luau-lsp`), Selene, StyLua.
+8. **Xbox controller** (or any XInput gamepad) available for the controller playtest pass.
 
 > If Claude Code on Windows can run these CLIs, it can drive the whole loop. `run-in-roblox`
 > specifically **requires Studio installed** (that's why we're on Windows).
